@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Погода</title>
+</head>
+<body>
+
+<h1>Прогноз погоди</h1>
+
+<div id="weather"></div>
+
+<script>
+
+fetch('https://api.open-meteo.com/v1/forecast?latitude=49.07&longitude=33.41&current_weather=true')
+.then(response => response.json())
+.then(data => {
+
+    const temp = data.current_weather.temperature;
+
+    document.getElementById('weather').innerHTML =
+        "Температура зараз: " + temp + "°C";
+
+})
+.catch(() => {
+    document.getElementById('weather').innerHTML = "Помилка";
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>JSON Generator</title>
+</head>
+<body>
+
+<h1>Генератор JSON</h1>
+
+<button onclick="generateJSON()">Створити JSON</button>
+
+<pre id="result"></pre>
+
+<script>
+
+function generateJSON() {
+
+    const student = {
+        name: "David",
+        age: 19,
+        course: "Programming"
+    };
+
+    const jsonData = JSON.stringify(student, null, 4);
+
+    document.getElementById("result").textContent = jsonData;
+}
+
+</script>
+
+</body>
+</html>
